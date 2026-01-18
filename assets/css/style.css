@@ -1,0 +1,278 @@
+/* ===============================
+   RESET & BASE
+   =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   GLOBAL BACKGROUND GLOW
+   =============================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(255,60,60,0.35), transparent 45%),
+    radial-gradient(circle at top left, rgba(255,60,60,0.15), transparent 50%);
+  z-index: -1;
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(0,0,0,0.9), transparent);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #ff3b3b;
+}
+
+nav a {
+  margin-left: 30px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #cfcfcf;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+nav a:hover {
+  color: #ff3b3b;
+}
+
+/* ===============================
+   HERO
+   =============================== */
+
+.hero {
+  height: 100vh;
+  padding: 0 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.hero span {
+  color: #ff3b3b;
+  text-shadow: 0 0 25px rgba(255,60,60,0.35);
+}
+
+.hero p {
+  max-width: 520px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #b8b8b8;
+}
+
+.btn-main {
+  width: 170px;
+  margin-top: 30px;
+  padding: 13px;
+  border: 1px solid #ff3b3b;
+  color: #ff3b3b;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: transparent;
+  transition: 0.3s;
+}
+
+.btn-main:hover {
+  background: #ff3b3b;
+  color: #000;
+  box-shadow: 0 0 30px rgba(255,60,60,0.55);
+}
+
+/* ===============================
+   STORE GRID
+   =============================== */
+
+.store {
+  padding: 120px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+}
+
+/* ===============================
+   PRODUCT CARD – LUNAR STYLE
+   =============================== */
+
+.product {
+  position: relative;
+  background: linear-gradient(180deg, #0d0d0d, #050505);
+  border: 1px solid #1a1a1a;
+  padding: 22px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.product:hover {
+  border-color: #ff3b3b;
+  transform: translateY(-4px);
+}
+
+.product::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255,60,60,0.15), transparent 60%);
+  opacity: 0;
+  transition: 0.35s;
+  pointer-events: none;
+}
+
+.product:hover::before {
+  opacity: 1;
+}
+
+/* ===============================
+   PRODUCT ICON
+   =============================== */
+
+.product-head {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.product-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 10px rgba(255,60,60,0.45))
+    drop-shadow(0 0 20px rgba(255,60,60,0.15));
+}
+
+/* ===============================
+   TEXT
+   =============================== */
+
+.product h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.product p {
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+.price {
+  margin-top: auto;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===============================
+   BUTTON
+   =============================== */
+
+.product button {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #ff3b3b;
+  color: #ff3b3b;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.product button:hover {
+  background: #ff3b3b;
+  color: #000;
+  box-shadow: 0 0 20px rgba(255,60,60,0.45);
+}
+
+/* ===============================
+   FOOTER
+   =============================== */
+
+.footer {
+  padding: 50px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #111;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 1200px) {
+  .store {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 0 40px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .header {
+    padding: 18px 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .store {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 60px 30px;
+  }
+}
